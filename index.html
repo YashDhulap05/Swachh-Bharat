@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Swachh Bharat Beach Cleaning Drive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<script src="js/script.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">🌊 Swachh Bharat</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#impact">Impact</a>
+    <a href="#data">Data</a>
+    <a href="#beaches">Beaches</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <span class="badge">BMC Mumbai 2022 Report</span>
+  <h1>Cleanliness & Swachh<br/>Bharat Drive</h1>
+  <p>
+    A comprehensive look at BMC's beach cleaning efforts across Mumbai’s coastline in 2022.
+  </p>
+  <div class="hero-buttons">
+    <button onclick="scrollToSection('impact')">Explore the Data ↓</button>
+    <button class="outline" onclick="scrollToSection('about')">Learn About the Mission</button>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="py-5 bg-light">
+  <div class="container text-center">
+
+    <small class="text-uppercase text-success fw-semibold">
+      2022 Year in Review
+    </small>
+
+    <h2 class="display-5 fw-bold mt-2 mb-3">
+      The Impact at a Glance
+    </h2>
+
+    <p class="text-muted mx-auto mb-5" style="max-width: 700px;">
+      BMC's beach cleaning operations in 2022 achieved remarkable milestones,
+      contributing to the Swachh Bharat Mission’s vision of a cleaner India.
+    </p>
+
+    <div class="row g-4">
+
+      <!-- Garbage -->
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-0">
+          <div class="card-body">
+            <div class="icon-box">
+              <i class="bi bi-trash fs-4 text-primary"></i>
+            </div>
+            <h3 id="garbage" class="fw-bold text-primary display-6">0</h3>
+            <p class="mb-0 text-muted">Metric Tonnes Collected</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beaches -->
+<div class="col-md-3">
+  <div class="card shadow-sm h-100 border-0">
+    <div class="card-body">
+      <div class="icon-box">
+        <i class="bi bi-geo-alt fs-4 text-primary"></i>
+      </div>
+      <h3 id="beaches-counter" class="fw-bold text-primary display-6">7</h3>
+      <p class="mb-0 text-muted">Beaches Covered</p>
+    </div>
+  </div>
+</div>
+      <!-- Workers -->
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-0">
+          <div class="card-body">
+            <div class="icon-box">
+              <i class="bi bi-people fs-4 text-primary"></i>
+            </div>
+            <h3 id="workers" class="fw-bold text-primary display-6">0</h3>
+            <p class="mb-0 text-muted">Workers Deployed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Days -->
+      <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-0">
+          <div class="card-body">
+            <div class="icon-box">
+              <i class="bi bi-calendar-check fs-4 text-primary"></i>
+            </div>
+            <h3 class="fw-bold text-primary display-6">365</h3>
+            <p class="mb-0 text-muted">Days of Cleaning</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data" class="py-5 bg-light">
+  <div class="container text-center">
+    <small class="text-uppercase text-success fw-semibold">Data & Analytics</small>
+    <h2 class="display-6 fw-bold mt-2 mb-2">Beach Cleaning in Numbers</h2>
+    <p class="text-muted mb-5">Detailed breakdown of waste collection across Mumbai’s beaches in 2022.</p>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h6 class="fw-semibold text-start mb-3">Monthly Garbage Collection</h6>
+            <div class="chart-container">
+              <canvas id="monthlyChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h6 class="fw-semibold text-start mb-3">Waste Composition</h6>
+            <div class="chart-container pie-wrapper">
+              <canvas id="compositionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h6 class="fw-semibold text-start mb-3">Beach-wise Collection (MT)</h6>
+            <div class="chart-container">
+              <canvas id="beachChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h6 class="fw-semibold text-start mb-3">Cleaning Drives Per Month</h6>
+            <div class="chart-container">
+              <canvas id="drivesChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEACHES -->
+<section id="beach-list" class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <small class="text-uppercase text-success fw-bold">Beach-Wise Breakdown</small>
+      <h2 class="display-5 fw-bold mt-2">Mumbai's 7 Major Beaches</h2>
+      <p class="text-muted">Detailed data for each beach maintained by BMC under the Swachh Bharat initiative during 2022.</p>
+    </div>
+
+    <div class="mx-auto" style="max-width: 900px;">
+      <div class="beach-card d-flex align-items-center justify-content-between p-3 mb-3 shadow-sm border rounded">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Juhu Beach</h5>
+            <small class="text-muted text-uppercase">K/West Ward</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="fs-5 fw-bold text-primary">4,280 MT</span><br>
+          <small class="text-muted">Total 2022</small>
+        </div>
+      </div>
+
+      <div class="beach-card d-flex align-items-center justify-content-between p-3 mb-3 shadow-sm border rounded">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Versova Beach</h5>
+            <small class="text-muted text-uppercase">K/West Ward</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="fs-5 fw-bold text-primary">3,960 MT</span><br>
+          <small class="text-muted">Total 2022</small>
+        </div>
+      </div>
+
+      <div class="beach-card d-flex align-items-center justify-content-between p-3 mb-3 shadow-sm border rounded">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Dadar Beach</h5>
+            <small class="text-muted text-uppercase">G/North Ward</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="fs-5 fw-bold text-primary">3,540 MT</span><br>
+          <small class="text-muted">Total 2022</small>
+        </div>
+      </div>
+
+      <div class="beach-card d-flex align-items-center justify-content-between p-3 mb-3 shadow-sm border rounded">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Girgaum Chowpatty</h5>
+            <small class="text-muted text-uppercase">D Ward</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="fs-5 fw-bold text-primary">2,880 MT</span><br>
+          <small class="text-muted">Total 2022</small>
+        </div>
+      </div>
+
+      <div class="beach-card d-flex align-items-center justify-content-between p-3 mb-3 shadow-sm border rounded">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Mahim Beach</h5>
+            <small class="text-muted text-uppercase">G/North Ward</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="fs-5 fw-bold text-primary">2,340 MT</span><br>
+          <small class="text-muted">Total 2022</small>
+        </div>
+      </div>
+
+      <div class="beach-card d-flex align-items-center justify-content-between p-3 mb-3 shadow-sm border rounded">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Gorai Beach</h5>
+            <small class="text-muted text-uppercase">R/Central Ward</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="fs-5 fw-bold text-primary">1,280 MT</span><br>
+          <small class="text-muted">Total 2022</small>
+        </div>
+      </div>
+
+      <div class="beach-card d-flex align-items-center justify-content-between p-3 mb-3 shadow-sm border rounded">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3">
+            <i class="bi bi-geo-alt-fill text-primary"></i>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">Aksa Beach</h5>
+            <small class="text-muted text-uppercase">P/North Ward</small>
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="fs-5 fw-bold text-primary">960 MT</span><br>
+          <small class="text-muted">Total 2022</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <small class="text-uppercase text-success fw-bold">About the Mission</small>
+                <h2 class="display-5 fw-bold mt-2 mb-4">Swachh Bharat & Mumbai's Coastal Transformation</h2>
+                
+                <p class="text-muted">The Swachh Bharat Mission, launched by the Government of India, aims to achieve universal sanitation and a clean environment. In Mumbai, the Brihanmumbai Municipal Corporation (BMC) took this mission to the shores, orchestrating one of India's most ambitious coastal cleanup programs in 2022.</p>
+                
+                <p class="text-muted mb-4">From the iconic Juhu Beach to the historically significant Girgaum Chowpatty, BMC deployed thousands of workers daily, alongside mechanized equipment, to tackle the waste washed ashore by tides and discarded by visitors.</p>
+
+                <ul class="checklist text-muted">
+                    <li>Launched daily mechanized beach cleaning across all 7 beaches</li>
+                    <li>Partnered with NGOs and citizen groups for weekend mega-drives</li>
+                    <li>Deployed JCBs and tipper trucks for post-monsoon debris removal</li>
+                    <li>Installed waste segregation bins at beach entry points</li>
+                    <li>Conducted awareness campaigns reaching 50,000+ citizens</li>
+                    <li>Achieved 30% improvement in coastal cleanliness index</li>
+                </ul>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="position-relative">
+                    <img src="https://i.pinimg.com/1200x/11/ee/36/11ee36e5bb13dec6adabc6c4ccd96ebd.jpg" 
+                         alt="Beach Cleanup" 
+                         class="img-fluid rounded-4 shadow-lg">
+                    <div class="bg-white p-3 rounded-3 shadow-sm position-absolute bottom-0 start-0 m-3 border-start border-primary border-4" style="max-width: 200px;">
+                        <h5 class="fw-bold text-primary mb-1">2,000+</h5>
+                        <p class="small text-muted mb-0">Students volunteered in the Sep 2022 coastal cleanup drive</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="py-5 text-white text-center" style="background-color: #4b5563;">
+    <div class="container py-4">
+        <h2 class="display-5 fw-bold mb-3">Every Clean Shore Starts with One Step</h2>
+        <p class="lead mb-4 mx-auto" style="max-width: 700px; opacity: 0.9;">
+            Join the movement. Whether it's a weekend cleanup drive, reducing single-use plastic, or simply spreading awareness — you can make a difference.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#" class="btn btn-primary px-4 py-2">Visit Swachh Bharat Mission</a>
+            <a href="#" class="btn btn-outline-light px-4 py-2">BMC Mumbai Portal</a>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-white pt-5 pb-3 border-top">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary text-white p-2 rounded-3 me-2">
+                        <i class="bi bi-waves"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0">Swachh Bharat</h5>
+                </div>
+                <p class="text-muted small">Beach Cleaning initiative by the Brihanmumbai Municipal Corporation under the Swachh Bharat Mission.</p>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled text-muted small">
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-muted">Home</a></li>
+                    <li class="mb-2"><a href="#impact" class="text-decoration-none text-muted">Impact</a></li>
+                    <li class="mb-2"><a href="#data" class="text-decoration-none text-muted">Data & Charts</a></li>
+                    <li><a href="#beach-list" class="text-decoration-none text-muted">Beaches</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="fw-bold mb-3">Official Resources</h6>
+                <ul class="list-unstyled text-muted small">
+                    <li class="mb-2"><a href="https://sbmurban.org/" class="text-decoration-none text-muted">Swachh Bharat Mission</a></li>
+                    <li class="mb-2"><a href="https://www.mcgm.gov.in/" class="text-decoration-none text-muted">BMC Mumbai</a></li>
+                    <li><a href="https://www.mpcb.gov.in/" class="text-decoration-none text-muted">Maharashtra PCB</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h6 class="fw-bold mb-3">Data Source</h6>
+                <p class="text-muted small">Data compiled from BMC operational records, MPCB annual reports, and citizen group surveys for the year 2022.</p>
+            </div>
+        </div>
+
+        <hr class="my-4 opacity-10">
+        
+<div class="text-center text-muted small mb-0">
+    <p>
+        <a href="https://portal.mcgm.gov.in/" target="_blank" rel="noopener noreferrer" class="text-muted text-decoration-none">Brihanmumbai Municipal Corporation</a> · 
+        <a href="https://sbmurban.org/" target="_blank" rel="noopener noreferrer" class="text-muted text-decoration-none">Swachh Bharat Mission</a> · 
+        <a href="https://portal.mcgm.gov.in/irj/portal/anonymous/qlcleanover" target="_blank" rel="noopener noreferrer" class="text-muted text-decoration-none">Beach Cleaning Data 2022</a>
+    </p>
+</div>       
+      </div>
+  </footer>
+
+  <div class="py-3 text-center text-white small" style="background-color: #0f172a;">
+      © 2022 Swachh Bharat | Demo Project
+  </div>
+<!-- JS -->
+<script src="js/script.js"></script>
+</body>
+</html>

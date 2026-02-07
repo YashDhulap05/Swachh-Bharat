@@ -1,0 +1,191 @@
+/* --- GLOBAL STYLES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1f2933;
+  line-height: 1.6;
+  background-color: #f8f9fa;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #eee;
+}
+
+.navbar a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* --- HERO --- */
+.hero {
+  background: #6b7280;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  margin: 15px 0;
+}
+
+.badge {
+  background: #10b981;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.hero-buttons button {
+  margin: 10px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.hero-buttons .outline {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+}
+
+/* --- IMPACT CARDS --- */
+.icon-box {
+  width: 48px;
+  height: 48px;
+  background: #eaf4ff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+}
+
+/* --- DATA SECTION & CHARTS --- */
+#data .card {
+  border-radius: 15px;
+  border: none;
+  background: #ffffff;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.chart-container {
+  position: relative;
+  margin: auto;
+  height: 220px; /* Forces charts to be small */
+  width: 100%;
+}
+
+.pie-wrapper {
+  max-width: 180px; /* Forces pie chart to be small */
+  margin: 0 auto;
+}
+
+/* --- BEACH LIST SECTION (THE FIX) --- */
+/* --- BEACH LIST SECTION (FIXED ID) --- */
+#beach-list {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  padding: 80px 0;
+}
+
+.beach-card {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef !important;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  padding: 15px 20px;
+  display: flex !important; /* Keeps the icon, name, and MT in one row */
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.beach-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.icon-circle {
+  width: 40px;
+  height: 40px;
+  background-color: #eff6ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+/* Ensure typography inside the list is visible */
+#beach-list h5 {
+  margin-bottom: 0;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+#beach-list .text-primary {
+  font-weight: 700;
+}
+
+/* --- ABOUT SECTION --- */
+.rounded-4 {
+  border-radius: 1.5rem !important;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li::before {
+  content: "✓";
+  color: #10b981;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+/* --- FOOTER --- */
+/* --- NEW FOOTER STYLES --- */
+footer h6 {
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    color: #1f2937;
+}
+
+footer a:hover {
+    color: #0d6efd !important;
+    text-decoration: underline !important;
+}
+
+/* Specific button styling for the CTA */
+.btn-primary {
+    background-color: #0891b2 !important; /* Matches the teal-blue in screenshot */
+    border-color: #0891b2 !important;
+}
+
+.btn-outline-light:hover {
+    background-color: white;
+    color: #4b5563 !important;
+}
